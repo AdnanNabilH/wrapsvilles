@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Wrapsville</title>
+    <link rel="stylesheet" href="css/order.css">
+</head>
+<body>
+
+ <div class="container">
+  <div class="navbar">
+    <a href="index.html" class="navbar-back">&lt;</a>
+    <div class="navbar-center">
+        <img src="images/logowrapsville.png" alt="Wrapsville Logo" class="navbar-logo">
+        <img src="images/wrapsville.png" alt="Wrapsville Text Logo" class="navbar-title-logo">
+    </div>
+</div>
+
+        <!-- GANTI form opening tag menjadi: -->
+      <form id="orderForm" 
+      action="https://script.google.com/macros/s/AKfycbxBoR3SjaVSbhHarhnL9jkfxaD9M7NZIJShV1mH7LRlYIk4o6lgjytdRLei5-I0ChUa3Q/exec" 
+      method="POST"
+      enctype="multipart/form-data">
+            <h2>Info Pemesanan</h2>
+            <div class="form-group">
+                <label for="nama">Nama Pemesan</label>
+                <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+            </div>
+            <div class="form-group">
+                <label for="whatsapp">Nomor WhatsApp</label>
+                <input type="tel" id="whatsapp" placeholder="08xxxxxxxxxx" required>
+            </div>
+            <div class="form-group">
+                <label for="alamat">Alamat (keterangan: Masukkan titik maps alamat)</label>
+                <input type="text" id="alamat" placeholder="Masukan link maps alamat kamu" required>
+            </div>
+
+            <h2>Pilih Menu</h2>
+            
+       <div class="menu-item" data-item-id="hot-classic" data-price="30000">
+  <div class="menu-card">
+    <div class="item-header">
+      <div class="item-info">
+        <h3>Hot Classic</h3>
+        <p class="description"> Classic Chicken Nashville Wrap-up in Tortilla</p>
+        <p class="price">Rp 30.000</p>
+      </div>
+      <img src="images/hc.png" alt="Spicy Icon" class="menu-icon">
+    </div>
+
+    <div class="item-controls">
+      <div class="level-pilih">
+        <small>Level Pedas</small>
+        <div class="level-buttons">
+          <button type="button" class="level-btn active" data-level="ori">Ori</button>
+          <button type="button" class="level-btn" data-level="1">1</button>
+          <button type="button" class="level-btn" data-level="2">2</button>
+          <button type="button" class="level-btn" data-level="3">3</button>
+        </div>
+      </div>
+
+      <div class="quantity-control">
+        <small>Jumlah</small>
+        <div class="quantity-box">
+          <button type="button" class="quantity-btn" data-action="decrease">-</button>
+          <span class="quantity-display">0</span>
+          <button type="button" class="quantity-btn" data-action="increase">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="menu-item" data-item-id="hot-slaw" data-price="25000">
+  <div class="menu-card">
+    <div class="item-header">
+      <div class="item-info">
+        <h3>Hot Slaw</h3>
+        <p class="description">Mixed Chicken Nashville & Coleslaw Wrap-up in Tortilla</p>
+        <p class="price">Rp 25.000</p>
+      </div>
+      <img src="images/hs.png" alt="Hot Slaw" class="menu-icon">
+    </div>
+
+    <div class="item-controls">
+      <div class="level-pilih">
+        <small>Level Pedas</small>
+        <div class="level-buttons">
+          <button type="button" class="level-btn" data-level="ori">Ori</button>
+          <button type="button" class="level-btn" data-level="1">1</button>
+          <button type="button" class="level-btn" data-level="2">2</button>
+          <button type="button" class="level-btn" data-level="3">3</button>
+        </div>
+      </div>
+
+      <div class="quantity-control">
+        <small>Jumlah</small>
+        <div class="quantity-box">
+          <button type="button" class="quantity-btn" data-action="decrease">-</button>
+          <span class="quantity-display">0</span>
+          <button type="button" class="quantity-btn" data-action="increase">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+            <h2>Catatan Tambahan</h2>
+            <div class="form-group">
+                <label for="catatan">Catatan (opsional)</label>
+                <textarea id="catatan" rows="3" placeholder="Catatan khusus untuk pesanan Anda"></textarea>
+            </div>
+
+            <h2>QRIS Pembayaran</h2>
+            <div class="form-group qris-payment">
+                <img src="images/qris.jpeg" alt="QRIS Pembayaran" class="qris-img">
+                <p class="qris-name">A.n Adnan Nabil</p>
+            </div>
+
+            <h2>Upload Bukti Transfer</h2>
+            <div class="form-group">
+                <label for="buktiTransfer">File Bukti Transfer (WAJIB)</label>
+                <input type="file" id="buktiTransfer" accept="image/*" required>
+                <img id="previewBukti" src="" alt="Preview Bukti Transfer">
+            </div>
+
+            <div class="order-summary">
+                <div class="total-item">
+                    <strong>Total Pesanan:</strong>
+                    <span id="totalPesanan">0 pcs</span>
+                </div>
+                <div class="total-harga">
+                    <strong>Total Harga:</strong>
+                    <span id="totalHarga">Rp 0</span>
+                </div>
+            </div>
+
+            <div id="statusMessage"></div>
+
+            <button type="submit" id="submitButton">Kirim Pesanan</button>
+
+                
+        </form>
+    </div>
+
+    <script src="js/scriptorder.js"></script>
+</body>
+</html>
